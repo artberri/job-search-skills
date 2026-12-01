@@ -75,7 +75,7 @@ Say where each was used when that's useful (company or years), and mark old ones
 
 - **Last reviewed:** YYYY-MM-DD.
 - **Public repo:** approved on YYYY-MM-DD. Only when the repo is public and the person agreed to keep the profile there.
-- **Hiring processes:** one note per process in `<folder>/`, named `Company - Role`. Index of all processes (stage, next step, outcome, postings to consider): `<index path>`. Shared interview preparation (pitch, stories, questions to ask): `<path>`, once it exists.
+- **Hiring processes:** one note per process in `<folder>/`, named `Company - Role`. Index of all processes (stage, next step, outcome, postings to consider): `<index path>`. Shared interview preparation (pitch, stories, questions to ask): `<path>`, once it exists. Record where these go, not whether they exist yet: the other skills create them.
 - **Note conventions:** how notes in this repo are written: links (wikilinks or Markdown links), private comments, callouts, frontmatter and tags, file names, language.
 - **Writing style:** how text written in the person's name should sound: language, tone, length, things to avoid.
 - **Settled points:** things the person confirmed and doesn't want raised again (for example "the way the migration result is worded is fine").

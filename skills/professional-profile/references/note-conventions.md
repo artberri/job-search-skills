@@ -20,7 +20,7 @@ The templates in these skills are written in plain Markdown. Before writing a no
 3. Three to five existing notes, preferably near where the new note goes: link style, comments, frontmatter, headings, back-links.
 4. Nothing to go on (an empty repo): plain Markdown, relative Markdown links, `<!-- … -->` comments, and frontmatter with `tags` as a YAML list only if the user wants tags.
 
-Say what you found in one line and record it. Ask only when the signals disagree.
+Say what you found in one line and record it. When the repo's own instructions document the conventions, record where (file and section) and a one-line summary, not a copy, so the two can't drift apart. Ask only when the signals disagree.
 
 ## Converting a template
 
