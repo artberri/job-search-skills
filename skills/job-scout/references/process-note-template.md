@@ -92,5 +92,5 @@ Checked on YYYY-MM-DD.
 > **Copy of the posting, taken on YYYY-MM-DD.**
 > A backup in case the posting is taken down. The original is at the URL above.
 
-The full posting text.
+The full posting text, as published, not a summary: the copy is the backup. Only boilerplate such as the equal opportunity and privacy paragraphs can be left out, with a line saying so.
 ```
