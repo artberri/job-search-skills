@@ -44,7 +44,7 @@ Some answers need facts or stories the notes don't have: a number for an achieve
   ```
 
 - Count the questions first, and update the total when an answer opens or settles others. Ask only what the prep note needs; skip this step if nothing is missing.
-- The user may answer by voice, in another language, or in a long ramble. Pull out the facts and confirm what you're unsure of.
+- The user may answer by voice, in another language, or in a long ramble. Pull out the facts and confirm what you're unsure of, or what the answer leaves open ("I passed the second round" says nothing about the first).
 - New facts go into the profile. New stories go into the shared interview preparation note, so other processes can use them. Say so in one line.
 
 ## 4. Write the prep note

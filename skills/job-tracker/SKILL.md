@@ -23,7 +23,7 @@ Read the whole process note before changing it.
 
 ## 3. Ask about clear doubts
 
-When something the records need is unclear, ask instead of guessing: which process the news belongs to, a date or time that could mean two things, who was in a call, a part of the user's notes you're not sure you understood, whether a process is really over, or what the user told the company.
+When something the records need is unclear, ask instead of guessing: which process the news belongs to, a date or time that could mean two things, who was in a call, a part of the user's notes you're not sure you understood, an answer that settles one thing and leaves a related one open ("I did the second one" says nothing about the first), whether a process is really over, or what the user told the company.
 
 - Ask only real doubts that change what you write. Don't ask what the email, the notes or the process note already answer.
 - One question per message, with a counter and your recommended answer, then wait:

@@ -98,7 +98,7 @@ Cover three areas, in this order of priority:
 
 Ask about B after the main gaps in A are settled, because answers about the record often shape what the user wants next.
 
-The user may answer in another language, by voice, or in a long ramble. Pull out the facts, write them in the profile's language, and confirm anything you're unsure you understood.
+The user may answer in another language, by voice, or in a long ramble. Pull out the facts, write them in the profile's language, and confirm anything you're unsure you understood, or that the answer leaves open ("I led the second migration" says nothing about the first).
 
 ## 6. Finish
 
