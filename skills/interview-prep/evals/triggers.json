@@ -1,0 +1,12 @@
+[
+	{"query":"I have a technical interview with Fernhill on Thursday. Help me prepare.","should_trigger":true},
+	{"query":"What will they ask me in Harbourline's recruiter screen tomorrow?","should_trigger":true},
+	{"query":"Run a mock interview with me for the Fernhill technical round.","should_trigger":true},
+	{"query":"Put my prep note for the Fernhill call on screen in the browser.","should_trigger":true},
+	{"query":"What questions should I ask the hiring manager at Harbourline on Monday's call?","should_trigger":true},
+	{"query":"The Fernhill technical interview went well. They'll send a take-home exercise next week.","should_trigger":false},
+	{"query":"Draft my answer to the form question \"Tell us about a project you're proud of\" for Quillstack.","should_trigger":false},
+	{"query":"Is Quillstack worth applying to? https://jobs.example.com/quillstack/backend","should_trigger":false},
+	{"query":"Fernhill moved my technical interview to Friday at 11:00.","should_trigger":false},
+	{"query":"Update my profile with the migration story I keep telling in interviews.","should_trigger":false}
+]

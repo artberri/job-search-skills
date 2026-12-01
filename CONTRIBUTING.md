@@ -36,6 +36,8 @@ shfmt -d .
 
 CI runs the same on every push and pull request. `scripts/check.sh` fails when what the plugin ships changed but the version didn't; it compares with `origin/main` through `git diff`, which skips untracked files, so run `git add -N` on new files first.
 
+After changing a skill's `description`, run its trigger tests with `scripts/evals/triggers.sh <skill>` (or no skill for all five). They run `claude -p` in a throwaway notes repo, so they need `CLAUDE_CODE_OAUTH_TOKEN` (from `claude setup-token`) or `ANTHROPIC_API_KEY`, and they cost model usage. Add a query to the skill's `evals/triggers.json` for any request that picked the wrong skill.
+
 ## Commits and pull requests
 
 - Small commits, one topic each, with [Conventional Commits](https://www.conventionalcommits.org) subjects: `feat: …`, `fix: …`, `docs: …`. The body says why.

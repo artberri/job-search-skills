@@ -1,0 +1,12 @@
+[
+	{"query":"Harbourline rejected me. Here's the email: \"Thank you for your interest, we've decided to move forward with other candidates.\"","should_trigger":true},
+	{"query":"I applied to Quillstack today.","should_trigger":true},
+	{"query":"Where do things stand with my job search?","should_trigger":true},
+	{"query":"Notes from today's call with Fernhill: they liked my answers, next is a system design round on the 12th with two engineers.","should_trigger":true},
+	{"query":"I withdrew from the Harbourline process. The pay range was too low.","should_trigger":true},
+	{"query":"Should I apply to this one? https://jobs.example.com/tidewell/backend","should_trigger":false},
+	{"query":"Prepare me for Fernhill's system design round.","should_trigger":false},
+	{"query":"Write a cover letter for Quillstack.","should_trigger":false},
+	{"query":"Set up my professional profile.","should_trigger":false},
+	{"query":"What's a good salary for a senior backend engineer in Lisbon?","should_trigger":false}
+]

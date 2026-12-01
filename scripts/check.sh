@@ -165,6 +165,18 @@ $name"
 		done < <(relative_links "$md")
 	done < <(find "$skill_dir" -name '*.md' -not -path '*-workspace/*')
 
+	# Trigger queries, in skill-creator's format; scripts/evals/triggers.sh runs them.
+	triggers="$skill_dir/evals/triggers.json"
+	if [ ! -f "$triggers" ]; then
+		fail "$skill_dir has no evals/triggers.json"
+	elif ! jq -e '
+		type == "array" and length > 0
+		and all(.[]; (.query | type == "string" and length > 0) and (.should_trigger | type == "boolean"))
+		and any(.[]; .should_trigger) and any(.[]; .should_trigger | not)
+	' "$triggers" >/dev/null 2>&1; then
+		fail "$triggers: needs {query, should_trigger} entries, at least one true and one false"
+	fi
+
 	if ! grep -qF -- "- **[$name](./$skill_dir/SKILL.md)**" README.md; then
 		fail "README.md does not list $name; add '- **[$name](./$skill_dir/SKILL.md)**' to the Skills section"
 	fi
@@ -208,7 +220,7 @@ else
 	base="${JOB_SEARCH_VERSION_BASE:-origin/main}"
 	if git rev-parse -q --verify "$base^{commit}" >/dev/null; then
 		base_version="$(git show "$base:$manifest" 2>/dev/null | jq -r '.version // ""' 2>/dev/null || true)"
-		if [ "$version" = "$base_version" ] && ! git diff --quiet "$base" -- .claude-plugin skills; then
+		if [ "$version" = "$base_version" ] && ! git diff --quiet "$base" -- .claude-plugin skills ':(exclude)skills/*/evals/**'; then
 			fail "$manifest: what the plugin ships changed since $base, but version is still $version; bump it so installs update"
 		fi
 	fi

@@ -12,8 +12,11 @@ This repo holds agent skills for running a job search from Markdown notes. They 
 .claude-plugin/
 	plugin.json        the job-search plugin
 	marketplace.json   this repo as a marketplace, for Codex and Copilot CLI
-skills/<skill>/      SKILL.md plus references/ it loads on demand
-scripts/check.sh     the checks
+skills/<skill>/      SKILL.md plus references/ it loads on demand, and evals/triggers.json
+scripts/
+	check.sh           the checks
+	evals/triggers.sh  the trigger tests
+	evals/notes/       the made-up notes repo they run in
 skills.sh.json       groups the skills on the repo's skills.sh page
 ```
 
@@ -50,7 +53,11 @@ Skills read siblings' references through relative paths (`../job-scout/reference
 
 Run `scripts/check.sh` before committing. It checks each skill's frontmatter (name, description length, strict YAML), `CLAUDE_SKILL_DIR`, that relative links (cross-skill references included) point to a file, the README and `skills.sh.json` listings, the manifests, the version bump, and absolute home paths. CI runs it, plus ShellCheck and shfmt.
 
-The version check compares with `origin/main` (or `JOB_SEARCH_VERSION_BASE`, which CI sets) through `git diff`, which skips untracked files: run `git add -N` on new files first.
+The version check compares with `origin/main` (or `JOB_SEARCH_VERSION_BASE`, which CI sets) through `git diff`, which skips untracked files: run `git add -N` on new files first. Changes under `skills/*/evals/` don't count.
+
+## Trigger tests
+
+Each skill's `evals/triggers.json` holds `{query, should_trigger}` pairs that test its description, about half of them near misses that belong to a sibling. `scripts/evals/triggers.sh [skill...]` runs each query three times in a copy of `scripts/evals/notes/`, with the whole plugin loaded so the five skills compete, and records which skill the first tool call starts. Run them after changing a description. They need `CLAUDE_CODE_OAUTH_TOKEN` (from `claude setup-token`) or `ANTHROPIC_API_KEY`, and cost model usage, so CI only validates the files. Results go to `skills/<skill>-workspace/`, gitignored.
 
 ## Style
 

@@ -1,0 +1,12 @@
+[
+	{"query":"Help me apply to Quillstack: draft the answers to the application form.","should_trigger":true},
+	{"query":"Write a cover letter for the Quillstack application.","should_trigger":true},
+	{"query":"Review my CV against the Harbourline posting before I send it.","should_trigger":true},
+	{"query":"How should I answer \"Why do you want to work at Quillstack?\" in their form?","should_trigger":true},
+	{"query":"Check my CV for typos and anything that reads badly.","should_trigger":true},
+	{"query":"Is Quillstack a good fit for me? https://jobs.example.com/quillstack/backend","should_trigger":false},
+	{"query":"I sent the application to Quillstack this morning.","should_trigger":false},
+	{"query":"Prepare me for the recruiter call with Quillstack tomorrow.","should_trigger":false},
+	{"query":"Add my new AWS certification to my profile.","should_trigger":false},
+	{"query":"Fernhill wants to schedule the technical interview. Draft a reply saying Thursday at 10:00 works.","should_trigger":false}
+]

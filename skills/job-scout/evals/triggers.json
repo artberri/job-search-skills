@@ -1,0 +1,12 @@
+[
+	{"query":"Is this one worth applying to? https://jobs.example.com/quillstack/backend","should_trigger":true},
+	{"query":"Should I apply to this? https://jobs.example.com/tidewell/senior-platform-engineer","should_trigger":true},
+	{"query":"A recruiter messaged me on LinkedIn: \"Hi! I'm hiring a Senior Backend Engineer for a fintech client, fully remote in Europe, 75-90k. Interested?\" What do you think?","should_trigger":true},
+	{"query":"Compare these two postings and tell me which fits me better: https://jobs.example.com/quillstack/backend https://jobs.example.com/tidewell/backend","should_trigger":true},
+	{"query":"Does this role clash with any of my dealbreakers? https://jobs.example.com/tokenbridge/senior-backend","should_trigger":true},
+	{"query":"I applied to Quillstack today.","should_trigger":false},
+	{"query":"Write a cover letter for my Quillstack application.","should_trigger":false},
+	{"query":"What will they ask me in Fernhill's technical interview?","should_trigger":false},
+	{"query":"Update my profile: I now also know Go.","should_trigger":false},
+	{"query":"Where do things stand with my applications?","should_trigger":false}
+]

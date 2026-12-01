@@ -1,0 +1,12 @@
+[
+	{"query":"Set up my professional profile from my CV. Here it is: Backend developer, 12 years, Node.js and Python, currently at Brightloop.","should_trigger":true},
+	{"query":"Update my profile: I was promoted to Staff Engineer at Brightloop last month.","should_trigger":true},
+	{"query":"Here's my LinkedIn export, refresh my career record with it: ~/Downloads/Profile.pdf","should_trigger":true},
+	{"query":"I want to write down my whole career history and what I'm looking for in my next job.","should_trigger":true},
+	{"query":"My salary floor is now 80k EUR, not 70k. Record that.","should_trigger":true},
+	{"query":"Is this posting worth applying to? https://jobs.example.com/quillstack/backend","should_trigger":false},
+	{"query":"Review my CV against the Fernhill posting before I send it.","should_trigger":false},
+	{"query":"Harbourline rejected me. Here's the email: \"Thank you for your interest, we've decided to move forward with other candidates.\"","should_trigger":false},
+	{"query":"Prepare me for Thursday's technical interview with Fernhill.","should_trigger":false},
+	{"query":"What's the difference between a staff and a principal engineer?","should_trigger":false}
+]
