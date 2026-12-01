@@ -16,7 +16,7 @@ claude --plugin-dir /path/to/job-search-skills
 
 If you also installed the published plugin, disable it while you work (`claude plugin disable job-search@artberri`), so the session runs your copy.
 
-Try changes in a throwaway notes repo, never your real one, and point `HOME` at a temporary folder if the change touches anything outside the repo. Check both an Obsidian vault and a plain Markdown repo when the change touches how notes are written.
+Try changes in a throwaway notes repo, never your real one, and point `HOME` at a temporary folder if the change touches anything outside the repo. A temporary `HOME` has no login, so set `CLAUDE_CODE_OAUTH_TOKEN` (from `claude setup-token`) or `ANTHROPIC_API_KEY`. If you start `claude` from inside another Claude Code session, also start from a clean environment, or it inherits that session's `CLAUDE*` variables and loads its config and plugins: `env -i PATH="$PATH" HOME="$tmp" CLAUDE_CODE_OAUTH_TOKEN="$token" claude --plugin-dir .`. Check both an Obsidian vault and a plain Markdown repo when the change touches how notes are written.
 
 ## Writing or changing a skill
 

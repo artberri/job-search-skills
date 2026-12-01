@@ -35,7 +35,7 @@ Skills read siblings' references through relative paths (`../job-scout/reference
 ## Skill rules
 
 - The folder name is the skill name, and matches `name` in the frontmatter.
-- `description` says what the skill does and when to use it. It's loaded into every session, so it's as long as triggering needs and no longer, and under 1024 characters. Near misses that belong to a sibling skill can name the sibling.
+- `description` says what the skill does and when to use it. It's loaded into every session, so it's as long as triggering needs and no longer, and under 1024 characters. Near misses that belong to a sibling skill can name the sibling. Two descriptions never claim the same request: when `job-apply` and `job-tracker` both listed "says they applied", the wrong one started. Run the trigger tests after changing a description, and add a query for any request that went to the wrong skill.
 - Frontmatter is strict YAML (Copilot CLI parses it strictly): quote or fold a value containing `: ` or ` #`.
 - A command that runs a file in the skill's folder writes it as `<skill-dir>/…`, never `${CLAUDE_SKILL_DIR}`, which only Claude Code fills in.
 - Keep `SKILL.md` short; long material goes in `references/`.
@@ -58,6 +58,8 @@ The version check compares with `origin/main` (or `JOB_SEARCH_VERSION_BASE`, whi
 ## Trigger tests
 
 Each skill's `evals/triggers.json` holds `{query, should_trigger}` pairs that test its description, about half of them near misses that belong to a sibling. `scripts/evals/triggers.sh [skill...]` runs each query three times in a copy of `scripts/evals/notes/`, with the whole plugin loaded so the five skills compete, and records which skill the first tool call starts. Run them after changing a description. They need `CLAUDE_CODE_OAUTH_TOKEN` (from `claude setup-token`) or `ANTHROPIC_API_KEY`, and cost model usage, so CI only validates the files. Results go to `skills/<skill>-workspace/`, gitignored.
+
+To run a skill by hand from an agent session, isolate it the same way `triggers.sh` does: a temporary `HOME`, the token, and no inherited `CLAUDE*` variables (`env -i`). A plain `HOME=` override still loads the session's config and plugins.
 
 ## Style
 
