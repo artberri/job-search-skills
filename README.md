@@ -1,3 +1,5 @@
+<p align="center"><img src=".claude-plugin/icon.png" width="112" alt=""></p>
+
 # Job Search Skills
 
 Agent skills for Claude Code, Codex and GitHub Copilot CLI that help you run a job search from your own notes: know your career by heart, judge each opening on facts, apply with a CV and answers that sound like you, prepare every interview, and always know where each process stands.
