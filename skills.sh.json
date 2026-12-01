@@ -1,0 +1,29 @@
+{
+	"$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+	"notGrouped": "bottom",
+	"groupings": [
+		{
+			"title": "Know your career",
+			"description": "One profile with your whole career and what you want next, which every other skill reads.",
+			"skills": [
+				"professional-profile"
+			]
+		},
+		{
+			"title": "Decide and apply",
+			"description": "Judge each opening on facts, then send a CV and answers that sound like you.",
+			"skills": [
+				"job-scout",
+				"job-apply"
+			]
+		},
+		{
+			"title": "Interview and track",
+			"description": "Prepare each interview, and keep every process up to date from emails and call notes.",
+			"skills": [
+				"interview-prep",
+				"job-tracker"
+			]
+		}
+	]
+}

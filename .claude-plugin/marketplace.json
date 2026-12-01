@@ -1,0 +1,14 @@
+{
+	"name": "artberri-job-search",
+	"description": "Job search skills by Alberto Varela Sánchez, as a plugin for Claude Code, Codex and GitHub Copilot CLI.",
+	"owner": {
+		"name": "Alberto Varela Sánchez"
+	},
+	"plugins": [
+		{
+			"name": "job-search",
+			"source": "./",
+			"description": "Run a job search from your own Markdown notes: a professional profile, posting evaluation, applications, interview prep and process tracking."
+		}
+	]
+}
