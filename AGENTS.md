@@ -7,10 +7,13 @@ This repo holds agent skills for running a job search from Markdown notes. They 
 ## Layout
 
 ```
+.github/workflows/
+	check.yml          runs the checks on every push and pull request
 .claude-plugin/
 	plugin.json        the job-search plugin
 	marketplace.json   this repo as a marketplace, for Codex and Copilot CLI
 skills/<skill>/      SKILL.md plus references/ it loads on demand
+scripts/check.sh     the checks
 skills.sh.json       groups the skills on the repo's skills.sh page
 ```
 
@@ -43,7 +46,14 @@ Skills read siblings' references through relative paths (`../job-scout/reference
 - `version` decides when installs update. Bump it in the same push as any change to what ships (the manifest or `skills/`): patch for fixes and wording, minor for new skills or behaviour, major when something users rely on goes away.
 - After changing the manifest, run `claude plugin validate .`.
 
+## Checks
+
+Run `scripts/check.sh` before committing. It checks each skill's frontmatter (name, description length, strict YAML), `CLAUDE_SKILL_DIR`, that relative links (cross-skill references included) point to a file, the README and `skills.sh.json` listings, the manifests, the version bump, and absolute home paths. CI runs it, plus ShellCheck and shfmt.
+
+The version check compares with `origin/main` (or `JOB_SEARCH_VERSION_BASE`, which CI sets) through `git diff`, which skips untracked files: run `git add -N` on new files first.
+
 ## Style
 
 - Tabs for indentation, JSON included, except YAML.
+- Shell scripts: Bash that runs on macOS's `/bin/bash` 3.2 and on Linux (mind BSD and GNU differences), with `set -euo pipefail` and quoted variables, clean under ShellCheck and shfmt.
 - This repo is public: no secrets, personal data, real companies from the author's own search, or absolute paths with a username. Examples use made-up companies.

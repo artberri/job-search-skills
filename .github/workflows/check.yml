@@ -1,0 +1,25 @@
+name: check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # The version check compares with the previous commit or the PR's base.
+          fetch-depth: 0
+      - name: Install shfmt
+        run: sudo apt-get update && sudo apt-get install -y shfmt
+      - name: ShellCheck
+        run: git ls-files -z "*.sh" | xargs -0 shellcheck -x
+      - name: shfmt
+        run: shfmt -d .
+      - name: Check skills and manifests
+        run: scripts/check.sh
+        env:
+          JOB_SEARCH_VERSION_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}

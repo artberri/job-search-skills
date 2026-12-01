@@ -24,6 +24,18 @@ Try changes in a throwaway notes repo, never your real one, and point `HOME` at 
 
 After changing `.claude-plugin/`, run `claude plugin validate .`.
 
+## Checks
+
+You need **git**, **jq**, **ShellCheck** and **shfmt**. Before committing, run:
+
+```sh
+scripts/check.sh
+git ls-files -z "*.sh" | xargs -0 shellcheck -x
+shfmt -d .
+```
+
+CI runs the same on every push and pull request. `scripts/check.sh` fails when what the plugin ships changed but the version didn't; it compares with `origin/main` through `git diff`, which skips untracked files, so run `git add -N` on new files first.
+
 ## Commits and pull requests
 
 - Small commits, one topic each, with [Conventional Commits](https://www.conventionalcommits.org) subjects: `feat: …`, `fix: …`, `docs: …`. The body says why.
