@@ -1,0 +1,223 @@
+<!doctype html>
+<!--
+	interview-prep call view. A read-only page made from one prep note, to keep beside the video call.
+
+	Fill it from the prep note:
+	- Replace every {{...}} placeholder, and delete these comments and the example blocks you don't use.
+	- Keep the note's sections, order and wording. The user rehearsed those words: don't summarise, reword or add.
+	- Each `## ` heading becomes one <section> with an id and a link in the <nav>. Keep `### ` headings as <h3> inside it.
+	- "The point to land: …" becomes <p class="point">. A quoted answer becomes <blockquote>.
+	- A question with its answer (a list item that starts with a bold question, like `- **"Why X?"** Because…`) becomes a <div class="qa"> card, never a plain <li>: the question in <p class="q">, without the quotes and bold; the answer in <div class="a">, split into short <p>s or a <ul> where it lists several points, with the sentence that carries the key idea (usually the first) in <strong>, keeping the note's wording; and any private comment from it in an <aside class="private"> inside the card. Wrap a run of cards in <div class="qa-list">.
+	- Checklists, and the questions to ask, become <ul class="check"> with a unique data-key on each <input>, so the ticks survive a reload.
+	- Private comments (`%% … %%` or `<!-- … -->`) become <aside class="private">. ==Highlights== become <mark>.
+	- Tables, lists and code stay as tables, lists and <pre><code> (HTML-escaped).
+	- Links to other notes become plain text. Keep external URLs as links.
+	- Anything already under "Notes from the call" goes inside the <textarea>.
+-->
+<html lang="{{language code of the note, e.g. en}}">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>{{Company}} · {{Stage}}</title>
+	<style>
+		:root {
+			--bg: #fbfaf7;
+			--fg: #1d1c1a;
+			--muted: #6b665d;
+			--rule: #e2ded4;
+			--panel: #f2efe7;
+			--accent: #1d4ed8;
+			--point-bg: #fff4c2;
+			--point-fg: #3d3200;
+			--private-bg: #f3e8ff;
+			--private-fg: #4c1d95;
+			--mark: #fde68a;
+		}
+		@media (prefers-color-scheme: dark) {
+			:root {
+				--bg: #161615;
+				--fg: #ece9e2;
+				--muted: #a29c91;
+				--rule: #34322e;
+				--panel: #22211f;
+				--accent: #93b4ff;
+				--point-bg: #3a3212;
+				--point-fg: #fbe9a6;
+				--private-bg: #2e2140;
+				--private-fg: #dcc8ff;
+				--mark: #6b5310;
+			}
+		}
+		* { box-sizing: border-box; }
+		html { scroll-padding-top: 6.5rem; }
+		body {
+			margin: 0;
+			background: var(--bg);
+			color: var(--fg);
+			font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+		}
+		.bar {
+			position: sticky; top: 0; z-index: 1;
+			background: var(--bg); border-bottom: 1px solid var(--rule);
+			padding: 0.5rem 1rem;
+		}
+		.clock { display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; align-items: baseline; font-variant-numeric: tabular-nums; }
+		.clock strong { font-size: 1.15rem; }
+		.clock span { color: var(--muted); }
+		nav { display: flex; gap: 0.35rem; overflow-x: auto; padding: 0.45rem 0 0.1rem; }
+		nav a {
+			flex: none; padding: 0.15rem 0.6rem; border: 1px solid var(--rule); border-radius: 999px;
+			color: var(--fg); text-decoration: none; font-size: 0.85rem; background: var(--panel);
+		}
+		nav a:hover { border-color: var(--accent); }
+		main { max-width: 44rem; margin: 0 auto; padding: 1.2rem 1rem 4rem; }
+		header p { margin: 0; color: var(--muted); font-size: 0.85rem; letter-spacing: 0.04em; text-transform: uppercase; }
+		h1 { font-size: 1.6rem; line-height: 1.2; margin: 0.2rem 0 0.4rem; }
+		.meta { color: var(--muted); margin: 0 0 1rem; }
+		section { border-top: 1px solid var(--rule); padding-top: 0.4rem; margin-top: 1.6rem; }
+		details > summary { cursor: pointer; list-style: none; }
+		details > summary::-webkit-details-marker { display: none; }
+		details > summary h2::before { content: "▾ "; color: var(--muted); }
+		details:not([open]) > summary h2::before { content: "▸ "; }
+		h2 { display: inline; font-size: 1.25rem; }
+		h3 { font-size: 1.05rem; margin: 1.3rem 0 0.4rem; }
+		.len { color: var(--muted); font-weight: normal; font-size: 0.9rem; }
+		.point {
+			background: var(--point-bg); color: var(--point-fg);
+			padding: 0.6rem 0.8rem; border-radius: 6px; font-weight: 600; margin: 0.8rem 0;
+		}
+		blockquote { margin: 0.8rem 0; padding: 0.1rem 0 0.1rem 1rem; border-left: 3px solid var(--accent); }
+		.private {
+			background: var(--private-bg); color: var(--private-fg);
+			padding: 0.5rem 0.8rem; border-radius: 6px; font-size: 0.95rem; margin: 0.8rem 0;
+		}
+		.private::before { content: "For me: "; font-weight: 600; }
+		.qa-list { display: grid; gap: 0.7rem; margin: 0.9rem 0; }
+		.qa { border: 1px solid var(--rule); border-left: 3px solid var(--accent); border-radius: 6px; background: var(--panel); padding: 0.6rem 0.9rem; }
+		.qa .q { margin: 0 0 0.35rem; font-weight: 700; font-size: 1.02rem; }
+		.qa .q::before { content: "Q "; color: var(--accent); font-size: 0.8rem; letter-spacing: 0.05em; }
+		.qa .a > :first-child { margin-top: 0; }
+		.qa .a > :last-child { margin-bottom: 0; }
+		.qa .a p { margin: 0.35rem 0; }
+		.qa .a ul { margin: 0.35rem 0; padding-left: 1.2rem; }
+		.qa .private { margin: 0.5rem 0 0; }
+		mark { background: var(--mark); color: inherit; padding: 0 0.15em; border-radius: 2px; }
+		code, pre { font: 0.85em/1.5 ui-monospace, "SF Mono", Menlo, Consolas, monospace; background: var(--panel); border-radius: 4px; }
+		code { padding: 0.1em 0.3em; }
+		pre { padding: 0.8rem 1rem; overflow-x: auto; }
+		pre code { padding: 0; background: none; }
+		table { border-collapse: collapse; width: 100%; font-size: 0.93rem; display: block; overflow-x: auto; }
+		th, td { text-align: left; vertical-align: top; padding: 0.45rem 0.6rem; border-bottom: 1px solid var(--rule); }
+		ul.check { list-style: none; padding-left: 0; }
+		ul.check li { margin: 0.35rem 0; }
+		ul.check label { display: flex; gap: 0.6rem; align-items: baseline; cursor: pointer; }
+		ul.check input { flex: none; transform: scale(1.2); }
+		ul.check input:checked + span { color: var(--muted); text-decoration: line-through; }
+		textarea {
+			width: 100%; min-height: 14rem; padding: 0.7rem; font: inherit;
+			color: var(--fg); background: var(--panel); border: 1px solid var(--rule); border-radius: 6px;
+		}
+		button {
+			font: inherit; font-size: 0.9rem; padding: 0.3rem 0.8rem; cursor: pointer;
+			color: var(--fg); background: var(--panel); border: 1px solid var(--rule); border-radius: 6px;
+		}
+		.hint { color: var(--muted); font-size: 0.85rem; }
+		a { color: var(--accent); }
+	</style>
+</head>
+<body>
+<!-- data-start and data-end: the call's start and end, ISO 8601 with the user's UTC offset. -->
+<div class="bar" id="clock" data-start="{{YYYY-MM-DDTHH:MM:00+HH:MM}}" data-end="{{YYYY-MM-DDTHH:MM:00+HH:MM}}">
+	<div class="clock"><strong id="now"></strong><span id="status"></span></div>
+	<nav>
+		<!-- One link per section, with a short label. -->
+		<a href="#{{section-id}}">{{Short label}}</a>
+		<a href="#notes">Notes</a>
+	</nav>
+</div>
+<main>
+	<header>
+		<p>{{Company}} · {{Stage}}</p>
+		<h1>{{The note's title}}</h1>
+		<p class="meta">{{Weekday, date, start–end (length) · format and language · with whom}}</p>
+	</header>
+
+	<!-- One block like this per `## ` section of the note. -->
+	<section id="{{section-id}}">
+		<details open>
+			<summary><h2>{{Section heading}} <span class="len">{{rough length, if the note gives one}}</span></h2></summary>
+
+			<p class="point">{{The point to land: …}}</p>
+			<blockquote><p>{{The answer, word for word from the note.}}</p></blockquote>
+
+			<div class="qa-list">
+				<div class="qa">
+					<p class="q">{{A likely question}}</p>
+					<div class="a">
+						<p><strong>{{The key idea of the answer.}}</strong> {{The rest of the answer, word for word from the note.}}</p>
+					</div>
+					<aside class="private">{{A private comment on this answer, if the note has one.}}</aside>
+				</div>
+			</div>
+
+			<ul class="check">
+				<li><label><input type="checkbox" data-key="{{unique-key}}"><span>{{Checklist item or question to ask}}</span></label></li>
+			</ul>
+
+			<aside class="private">{{A private comment from the note.}}</aside>
+		</details>
+	</section>
+
+	<section id="notes">
+		<h2>Notes from the call</h2>
+		<p class="hint">Saved in this browser only. Copy them into the debrief after the call.</p>
+		<textarea id="notes-text" placeholder="What they asked, what I answered, what they said about the next steps…"></textarea>
+		<p><button type="button" id="copy">Copy notes</button> <span class="hint" id="copied" aria-live="polite"></span></p>
+	</section>
+</main>
+<script>
+	(function () {
+		var page = "interview-prep:" + document.title + ":";
+		function load(key) { try { return localStorage.getItem(page + key); } catch (e) { return null; } }
+		function save(key, value) { try { localStorage.setItem(page + key, value); } catch (e) {} }
+
+		document.querySelectorAll("input[data-key]").forEach(function (box) {
+			box.checked = load(box.dataset.key) === "1";
+			box.addEventListener("change", function () { save(box.dataset.key, box.checked ? "1" : "0"); });
+		});
+
+		var notes = document.getElementById("notes-text");
+		var saved = load("notes");
+		if (saved !== null) notes.value = saved;
+		notes.addEventListener("input", function () { save("notes", notes.value); });
+		document.getElementById("copy").addEventListener("click", function () {
+			var done = document.getElementById("copied");
+			navigator.clipboard.writeText(notes.value).then(
+				function () { done.textContent = "Copied."; },
+				function () { notes.select(); done.textContent = "Selected: press Cmd+C or Ctrl+C."; }
+			);
+		});
+
+		var bar = document.getElementById("clock");
+		var start = new Date(bar.dataset.start), end = new Date(bar.dataset.end);
+		function span(ms) {
+			var m = Math.round(Math.abs(ms) / 60000), h = Math.floor(m / 60);
+			return h ? h + " h " + (m % 60) + " min" : m + " min";
+		}
+		function tick() {
+			var now = new Date();
+			document.getElementById("now").textContent = now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+			var status = "";
+			if (!isNaN(start) && !isNaN(end)) {
+				if (now < start) status = "starts in " + span(start - now);
+				else if (now < end) status = span(now - start) + " in · " + span(end - now) + " left";
+				else status = "ended " + span(now - end) + " ago";
+			}
+			document.getElementById("status").textContent = status;
+		}
+		tick();
+		setInterval(tick, 15000);
+	})();
+</script>
+</body>
+</html>
