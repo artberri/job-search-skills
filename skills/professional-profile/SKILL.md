@@ -1,6 +1,6 @@
 ---
 name: professional-profile
-description: Create or refresh the user's professional profile, one Markdown file with their whole career (roles, achievements, skills, open source, education) and what they want from their next job. Starts from a LinkedIn export, a CV PDF or any other source, then interviews the user one question at a time to fix gaps, contradictions and vague claims and to record their expectations. Safe to rerun on an old or outdated profile. Use when the user wants to write, build, update, refresh or review their professional profile, career record or "everything about my career" file, before a job search, or when job-application, CV or interview work needs a profile that doesn't exist or is out of date.
+description: Create or refresh the user's professional profile, one Markdown file with their whole career (roles, achievements, skills, open source, education) and what they want from their next job. Starts from a LinkedIn export, a CV PDF or any other source, then interviews the user one question at a time to fix gaps, contradictions and vague claims and to record their expectations. Safe to rerun on an old or outdated profile. Use when the user wants to write, build, update, refresh or review their professional profile, career record or "everything about my career" file, or gives a fact about their career or what they want next to record (a new title, a salary floor, a dealbreaker), before a job search, or when job-application, CV or interview work needs a profile that doesn't exist or is out of date.
 ---
 
 # Professional profile
