@@ -75,6 +75,16 @@ Then, from your notes repo, start with `/professional-profile`.
 
 Each one works without the others, as long as there's a profile to read.
 
+You don't need to name the skills: ask the way you'd ask anyone, and the agent picks the right one. In Claude Code you can also call one directly, for example `/job-search:job-scout`. A search might go like this (the companies are made up):
+
+- *"Set up my professional profile. Here's my CV, and my LinkedIn export is in `~/Downloads/Profile.pdf`."* `professional-profile` drafts the profile from both, then interviews you, one question at a time, about what they don't say: why you'd move, your salary floor, your dealbreakers.
+- *"Is this one worth applying to? https://jobs.example.com/fernhill/senior-backend"* `job-scout` reads the posting and the application form, looks up the company, checks it against your profile, and gives a verdict. If you go ahead, it creates the process note and adds it to the index.
+- *"Help me apply to Fernhill."* `job-apply` checks your CV against the role and drafts the form answers and a cover letter in your voice. You review them and send them yourself.
+- *"Fernhill's recruiter wants a call on Thursday at 10:00."* `job-tracker` records the stage and the date in the process note and the index.
+- *"Prepare me for Thursday's call with Fernhill."* `interview-prep` writes a short note for the call, with your pitch, the likely questions and what to ask them, and can run a mock interview.
+- *"The call went well. They asked about on-call and I have a technical interview next week."* `job-tracker` logs what was said and the next step.
+- *"Where am I with everything?"* `job-tracker` lists the open processes and what each one is waiting on.
+
 ## Why these skills exist
 
 Each skill fixes something that kept going wrong when I did this with an agent and no skills.
