@@ -1,6 +1,6 @@
 {
 	"name": "job-search",
-	"version": "0.1.0",
+	"version": "0.1.1",
 	"description": "Run a job search from your own Markdown notes: a professional profile, posting evaluation, applications, interview prep and process tracking.",
 	"author": {
 		"name": "Alberto Varela Sánchez"

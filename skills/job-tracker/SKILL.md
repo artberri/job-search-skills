@@ -86,11 +86,13 @@ When the user asks what's open or where things stand, bring the index up to date
 
 **Closed processes.** A note whose stage table shows it ended (a rejection, an accepted offer) but that's still under *Open processes* moves to *Closed*, with its outcome, reason and date. A process that only looks dead (no answer for weeks) stays open: ask the user before closing it (see step 3), and close it as "No answer" only if they agree.
 
-**Leave alone** *To consider*, *Discarded*, the existing *Closed* rows, and everything else in the index, except an index row with no note behind it: ask before removing it.
+**Postings to consider.** Check each line under *To consider* against the profile's dealbreakers and preferences, and against how long it's been there (for example a posting open for months, when the profile says those aren't worth applying to). Use only what the line and the profile say: don't fetch the postings again unless the user asks. List the ones that clash, each with a one-line reason, and ask before moving any to *Discarded* with that reason, as `job-scout` does for a posting the user isn't interested in. If the reason is a preference the profile doesn't record yet, add it to the profile too and say so.
+
+**Leave alone** *Discarded*, the existing *Closed* rows, and everything else in the index, except an index row with no note behind it: ask before removing it.
 
 **Review date.** Add or update a line under the index's title: `Last reviewed: YYYY-MM-DD.`
 
-Then report in the terminal: a short table (company, stage, next step with date, days since the last update), what's coming up in the next few days and whether it has a prep note, the stale processes with a suggestion (a follow-up message, or closing as "No answer"), and what you changed in the index and the notes.
+Then report in the terminal: a short table (company, stage, next step with date, days since the last update), what's coming up in the next few days and whether it has a prep note, the stale processes with a suggestion (a follow-up message, or closing as "No answer"), the postings to consider that clash with the profile, and what you changed in the index and the notes.
 
 ## 7. Finish
 
